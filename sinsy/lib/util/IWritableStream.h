@@ -60,7 +60,7 @@ public:
     @param byte   byte you want to write
     @return       write bytes
    */
-   virtual size_t write(const void* buffer, size_t byte) throw (StreamException) = 0;
+   virtual size_t write(const void* buffer, size_t byte) = 0;
 };
 
 /*!
@@ -84,7 +84,7 @@ IWritableStream& toStream(IWritableStream& stream, const T& value)
 /*!
  write data to stream (char)
  */
-inline IWritableStream& operator<<(IWritableStream& stream, char buf) throw (StreamException)
+inline IWritableStream& operator<<(IWritableStream& stream, char buf)
 {
    return toStream(stream, buf);
 }
@@ -92,7 +92,7 @@ inline IWritableStream& operator<<(IWritableStream& stream, char buf) throw (Str
 /*!
  write data to stream (unsigned char)
  */
-inline IWritableStream& operator<<(IWritableStream& stream, unsigned char buf) throw (StreamException)
+inline IWritableStream& operator<<(IWritableStream& stream, unsigned char buf)
 {
    return toStream(stream, buf);
 }
@@ -100,7 +100,7 @@ inline IWritableStream& operator<<(IWritableStream& stream, unsigned char buf) t
 /*!
  write data to stream (INT16)
  */
-inline IWritableStream& operator<<(IWritableStream& stream, INT16 buf) throw (StreamException)
+inline IWritableStream& operator<<(IWritableStream& stream, INT16 buf)
 {
    return toStream(stream, buf);
 }
@@ -108,7 +108,7 @@ inline IWritableStream& operator<<(IWritableStream& stream, INT16 buf) throw (St
 /*!
  write data to stream (UINT16)
  */
-inline IWritableStream& operator<<(IWritableStream& stream, UINT16 buf) throw (StreamException)
+inline IWritableStream& operator<<(IWritableStream& stream, UINT16 buf)
 {
    return toStream(stream, buf);
 }
@@ -116,7 +116,7 @@ inline IWritableStream& operator<<(IWritableStream& stream, UINT16 buf) throw (S
 /*!
  write data to stream (INT32)
  */
-inline IWritableStream& operator<<(IWritableStream& stream, INT32 buf) throw (StreamException)
+inline IWritableStream& operator<<(IWritableStream& stream, INT32 buf)
 {
    return toStream(stream, buf);
 }
@@ -124,7 +124,7 @@ inline IWritableStream& operator<<(IWritableStream& stream, INT32 buf) throw (St
 /*!
  write data to stream (UINT32)
  */
-inline IWritableStream& operator<<(IWritableStream& stream, UINT32 buf) throw (StreamException)
+inline IWritableStream& operator<<(IWritableStream& stream, UINT32 buf)
 {
    return toStream(stream, buf);
 }
@@ -132,7 +132,7 @@ inline IWritableStream& operator<<(IWritableStream& stream, UINT32 buf) throw (S
 /*!
  write data to stream (INT64)
  */
-inline IWritableStream& operator<<(IWritableStream& stream, INT64 buf) throw (StreamException)
+inline IWritableStream& operator<<(IWritableStream& stream, INT64 buf)
 {
    return toStream(stream, buf);
 }
@@ -140,7 +140,7 @@ inline IWritableStream& operator<<(IWritableStream& stream, INT64 buf) throw (St
 /*!
  write data to stream (UINT64)
  */
-inline IWritableStream& operator<<(IWritableStream& stream, UINT64 buf) throw (StreamException)
+inline IWritableStream& operator<<(IWritableStream& stream, UINT64 buf)
 {
    return toStream(stream, buf);
 }
@@ -148,7 +148,7 @@ inline IWritableStream& operator<<(IWritableStream& stream, UINT64 buf) throw (S
 /*!
  write data to stream (float)
  */
-inline IWritableStream& operator<<(IWritableStream& stream, float buf) throw (StreamException)
+inline IWritableStream& operator<<(IWritableStream& stream, float buf)
 {
    return toStream(stream, buf);
 }
@@ -156,7 +156,7 @@ inline IWritableStream& operator<<(IWritableStream& stream, float buf) throw (St
 /*!
  write data to stream (double)
  */
-inline IWritableStream& operator<<(IWritableStream& stream, double buf) throw (StreamException)
+inline IWritableStream& operator<<(IWritableStream& stream, double buf)
 {
    return toStream(stream, buf);
 }
@@ -164,7 +164,7 @@ inline IWritableStream& operator<<(IWritableStream& stream, double buf) throw (S
 /*!
  write data to stream (long double)
  */
-inline IWritableStream& operator<<(IWritableStream& stream, long double buf) throw (StreamException)
+inline IWritableStream& operator<<(IWritableStream& stream, long double buf)
 {
    return toStream(stream, buf);
 }

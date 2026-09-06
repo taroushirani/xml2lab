@@ -62,7 +62,7 @@ public:
    virtual ~OutputFile();
 
    //! write to stream
-   size_t write(const void* buffer, size_t size) throw (StreamException);
+   size_t write(const void* buffer, size_t size);
 
    //! open
    void open(const std::string& fpath);

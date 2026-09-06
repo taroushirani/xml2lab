@@ -64,7 +64,7 @@ public:
     convert data to string and write to stream
     */
    template<class T>
-   WritableStrStream& operator<<(const T& buf) throw (StreamException) {
+   WritableStrStream& operator<<(const T& buf) {
       oss << buf;
       stream.write((const void*)oss.str().c_str(), oss.str().length());
       oss.str("");

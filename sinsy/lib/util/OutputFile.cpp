@@ -73,7 +73,7 @@ OutputFile::~OutputFile()
  @param byte   byte you want to write
  @return       write bytes
  */
-size_t OutputFile::write(const void* buffer, size_t size) throw (StreamException)
+size_t OutputFile::write(const void* buffer, size_t size)
 {
    if (stream.fail()) {
       throw StreamException("OutputFile::write()");

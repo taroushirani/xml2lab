@@ -57,7 +57,7 @@ public:
    explicit StreamException(const std::string& msg) : runtime_error(msg) {}
 
    //! destructor
-   virtual ~StreamException() throw() {}
+   virtual ~StreamException() noexcept {}
 };
 
 };

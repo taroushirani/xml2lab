@@ -62,7 +62,7 @@ public:
    virtual ~InputFile();
 
    //! read from stream
-   size_t read(void* buffer, size_t size) throw (StreamException);
+   size_t read(void* buffer, size_t size);
 
    //! open
    void open(const std::string& fpath);

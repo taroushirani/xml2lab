@@ -57,7 +57,7 @@ namespace
 /*!
  get char
  */
-char getChar(IReadableStream& stream) throw (StreamException)
+char getChar(IReadableStream& stream)
 {
    char c = '\0';
    int result = stream.read(static_cast<void*>(&c), 1);
@@ -72,7 +72,7 @@ char getChar(IReadableStream& stream) throw (StreamException)
 /*!
  get next valid char
  */
-char getNextValidChar(IReadableStream& stream) throw (StreamException)
+char getNextValidChar(IReadableStream& stream)
 {
    for ( ; ; ) {
       char c(getChar(stream));
@@ -89,7 +89,7 @@ char getNextValidChar(IReadableStream& stream) throw (StreamException)
  @param data buffer to store data up to the next tag
  @param tag  buffer to store the next tag (not contain '<' and '>')
  */
-void getNextTag(IReadableStream& stream, std::string& data, std::string& tag) throw (StreamException)
+void getNextTag(IReadableStream& stream, std::string& data, std::string& tag)
 {
    std::ostringstream oss;
 
@@ -200,7 +200,7 @@ XmlParser::~XmlParser()
 /*!
  read data from stream
  */
-XmlData* XmlParser::read(IReadableStream& stream, std::string& encoding) throw (StreamException)
+XmlData* XmlParser::read(IReadableStream& stream, std::string& encoding)
 {
    XmlData* topData(NULL);
    std::stack<XmlData*> dataStack;

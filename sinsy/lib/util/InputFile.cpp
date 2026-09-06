@@ -74,7 +74,7 @@ InputFile::~InputFile()
  @param byte   byte you want to read
  @return       read bytes (0 : end of stream)
  */
-size_t InputFile::read(void* buffer, size_t size) throw (StreamException)
+size_t InputFile::read(void* buffer, size_t size)
 {
    if(stream.fail()) {
       throw StreamException("InputFile::read()");

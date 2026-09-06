@@ -59,7 +59,7 @@ public:
    virtual ~XmlParser();
 
    //! read xml from stream
-   XmlData* read(IReadableStream& stream, std::string& encoding) throw (StreamException);
+   XmlData* read(IReadableStream& stream, std::string& encoding);
 
 private:
    //! copy constructor (donot use)
