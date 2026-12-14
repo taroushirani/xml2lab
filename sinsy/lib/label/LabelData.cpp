@@ -82,7 +82,7 @@ const char* SEPARATOR_J[NUM_J] = {"/J:", "~", "@"};
 /*!
  constructor
  */
-LabelData::LabelData() : monophoneFlag(false), outputTimeFlag(true), beginTime(INVALID_TIME), endTime(INVALID_TIME)
+LabelData::LabelData() : monophoneFlag(false), limitFlag(false), outputTimeFlag(true), beginTime(INVALID_TIME), endTime(INVALID_TIME)
 {
    List *p(NULL), *a(NULL), *b(NULL), *c(NULL), *d(NULL), *e(NULL), *f(NULL), *g(NULL), *h(NULL), *i(NULL), *j(NULL);
 
@@ -144,6 +144,22 @@ LabelData::~LabelData()
 void LabelData::setMonophoneFlag(bool b)
 {
    monophoneFlag = b;
+}
+
+/*!
+ set limit flag
+ */
+void LabelData::setLimitFlag(bool b)
+{
+   limitFlag = b;
+}
+
+/*!
+ get limit flag
+ */
+bool LabelData::getLimitFlag() const
+{
+   return limitFlag;
 }
 
 /*!

@@ -66,6 +66,12 @@ public:
    //! set monophone flag
    void setMonophoneFlag(bool b);
 
+   //! set limit flag (limit length and tempo of notes to the ranges used by HTS voices)
+   void setLimitFlag(bool b);
+
+   //! get limit flag
+   bool getLimitFlag() const;
+
    //! set output time flag
    void setOutputTimeFlag(bool b);
 
@@ -85,6 +91,9 @@ public:
 private:
    //! monophone flag
    bool monophoneFlag;
+
+   //! limit flag
+   bool limitFlag;
 
    //! output time flag
    bool outputTimeFlag;

@@ -487,7 +487,8 @@ public:
       labelMaker.fix();
       LabelStrings label;
 
-      labelMaker.outputLabel(label, false, 1, 2);
+      // HTS voices are trained with limited values
+      labelMaker.outputLabel(label, false, 1, 2, true);
 
       return engine.synthesize(label, condition);
    }

@@ -388,6 +388,11 @@ public:
    virtual void setNextPhraseInfo(size_t, size_t) {}
 
 protected:
+   //! limit value only if limit flag is set
+   size_t limit(size_t value, size_t maxValue) const {
+      return labelData.getLimitFlag() ? std::min<size_t>(value, maxValue) : value;
+   }
+
    //! label data
    LabelData& labelData;
 
@@ -404,7 +409,7 @@ void _NoteLabel::setTempo(double value)
       throw std::range_error("_NoteLabel::setTempo()");
    }
    size_t bpm(static_cast<size_t>(value + 0.5));
-   labelData.set(category, 5, std::min<size_t>(bpm, 199));
+   labelData.set(category, 5, limit(bpm, 199));
 }
 
 /*!
@@ -422,14 +427,14 @@ void _NoteLabel::setLength(const LabelPosition& value)
 {
    {
       size_t time(static_cast<size_t>(value.getTime() * 100));
-      labelData.set(category, 7, std::min<size_t>(time, 499));
+      labelData.set(category, 7, limit(time, 499));
    }
    {
       if (value.getPoint() < 0) {
          throw std::range_error("setLength() point is out of range");
       }
       size_t point(static_cast<size_t>(value.getPoint()));
-      labelData.set(category, 8, std::min<size_t>(point, 199));
+      labelData.set(category, 8, limit(point, 199));
    }
 }
 
@@ -1384,8 +1389,11 @@ void LabelMaker::fix()
 
 /*!
  output label
+
+ @param limitFlag if true, tempo and length of notes are limited (199 bpm, 4.99 sec and 199/96)
+                  as HTS voices expect. If false, they are output as they are.
 */
-void LabelMaker::outputLabel(ILabelOutput& output, bool monophoneFlag, int overwriteEnableFlag, int timeFlag) const
+void LabelMaker::outputLabel(ILabelOutput& output, bool monophoneFlag, int overwriteEnableFlag, int timeFlag, bool limitFlag) const
 {
    if ((overwriteEnableFlag < 0) || (2 < overwriteEnableFlag)) {
       throw std::out_of_range("LabelMaker::outputLabel() overwriteEnableFlag is out of range [0...2]");
@@ -1414,6 +1422,7 @@ void LabelMaker::outputLabel(ILabelOutput& output, bool monophoneFlag, int overw
          for (SyllableLabeler::List::const_iterator pItr(pItrBegin); pItrEnd != pItr; ++pItr) {
             LabelData labelData;
             labelData.setMonophoneFlag(monophoneFlag);
+            labelData.setLimitFlag(limitFlag);
 
             if (0 != timeFlag) {
                labelData.setOutputTimeFlag(true);
